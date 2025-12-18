@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ContactHub - Smart Contact Manager</title>
+    <link rel="stylesheet" href="fontawesome-free-7.1.0-web/css/all.min.css">
+    <link rel="stylesheet" href="./cs/bootstrap.min.css">
+    <link rel="stylesheet" href="cs/index.css">
+</head>
+<body>
+<header class=" bg-white border-bottom border-primary  header py-3  position-sticky top-0  " id="header" >
+<div class=" d-flex justify-content-between container ">
+    <div class=" d-flex justify-content-center ms-5"><div class="logo me-2 border-1 mt-1 rounded-3 shadow-violet fs-5"><i class="fa fa-address-book "></i></div>
+    <div class="sizefont"> <h2 class=" float-start mb-0 sizefont1">Contact<span class=" text-violet ">Hub</span></h2>
+    <p class="sizefont2" >Smart Contact Manager</p></div>
+    </div>             
+    <div class=" d-flex  justify-content-between  px-5  col-2 gap-1 right-content">
+        <button  type="button" class=" fa fa-plus     button1" data-bs-toggle="modal" data-bs-target="#exampleModal">
+    Add Contact
+</button>
+
+
+        <button class=" fa fa-bell mx-2  button2"> </button>
+        <button class=" fa fa-gear  button3"></button>
+        <img class=" rounded-4 imgmian" src="img/avatar-2.jpg" alt="">
+    </div>
+</div>
+
+</header>
+<!-----------------------------section1------------->
+<section class=" mt-5" >
+    <div class="container text-center">
+<div class="row gap-4 mx-3">
+     <div class="col bg-white border border-0 rounded-3 px-4 pt-3  shadow">
+        <div class="   ">   
+            <span class="fa fa-users rounded-3  float-start fs-6  py-3 px-1  text-white borderheart1 shadow"></span> 
+            <div class=" ms-3 float-start fs-6">
+            <p class="mb-0 ">Total</p>
+            <p class="text-start fs-5 " id="total">0</p>
+         </div>
+    </div>
+    </div>
+    <div class="col bg-white border border-0 rounded-3 px-4 pt-3 shadow">
+        <div class="   ">   
+            <span class="fa fa-star rounded-3  float-start fs-6  py-3 px-1 shadow text-white borderheart2"></span> 
+            <div class=" ms-3 float-start fs-6">
+            <p class="mb-0 ">Favorites</p>
+            <p class="text-start fs-5  " id="favnum">0</p>
+        </div>
+    </div>
+    </div>
+    <div class="col bg-white border border-0 rounded-3 px-4 pt-3 shadow">
+        <div class="   ">   
+            <span class="fa fa-heart-pulse rounded-3  float-start fs-6 shadow py-3 px-1  text-white borderheart3"></span> 
+            <div class=" ms-3 float-start fs-6">
+            <p class="mb-0 ">Emergency</p>
+            <p class="text-start fs-5 " id="emergnum">0</p>
+        </div>
+    </div>
+    </div>
+</div>
+</div>
+</section>
+<section>
+    
+ 
+      <div class="container text-star  ">
+  <div class="row ms-1 ">
+    <div class="col-sm-8 mt-5"><h2>All Contacts</h2>
+    <p>Manage and organize your 3 contacts</p>
+  <form class="d-flex" role="search">   
+        <input class="form-control me-2 p-2 " id="searchin" oninput="search()" type="search" placeholder=" Search by name, phone, or email..." aria-label="Search"/> 
+      </form>
+    <div class="row pt-5 c " id="contant"> <!--
+  <div class="contact-card col-12 col-sm-6 p-2">
+        <div class="inner p-3 shadow rounded-4">
+        <div>
+        <div class="d-flex gap-3 align-items-start">
+        <div>
+        <h3 class="fs-5">${contantlist[i].username}</h3>
+        <div class="d-flex align-items-center gap-2">
+        <div class="bg-primary bg-opacity-10 py-1 px-2 fit-content rounded-3">
+        <i class="fa-solid fa-phone text-primary small"></i>
+        </div>
+        <span class="text-secondary fw-medium">${contantlist[i].usernumber}</span>
+        </div>
+        </div>
+        </div>
+        
+        <div class="pt-2 d-flex align-items-center gap-2">
+        <div class="bg-main p-1 px-2 rounded-2 fit-content">
+        <i class="fa-solid fa-envelope text-purple small"></i>
+        </div>
+        <span class="text-secondary">${contantlist[i].useremail}</span>
+        </div>
+        
+        <div class="pt-2 d-flex align-items-center gap-2">
+        <div class="bg-success bg-opacity-10 p-1 px-2 rounded-2 fit-content">
+        <i class="fa-solid fa-location-dot text-success small"></i>
+        </div>
+        <span class="text-secondary">test</span>
+        </div>
+        
+        <div class="py-3">
+        <div class="bg-main p-1 px-2 rounded-2 fit-content ">
+        <span class="small text-purple">${contantlist[i].usergroup}</span>
+        </div>
+        </div>
+        </div>
+        
+        
+        <div class="border-top border-1 border-secondary border-opacity-10 pt-3">
+        <div class="d-flex align-items-center justify-content-between">
+        <div class="d-flex gap-3">
+        <div class="bg-success bg-opacity-10 py-1 px-2 rounded-2 fit-content">
+        <i class="fa-solid fa-phone text-success small"></i>
+        </div>
+        <div class="bg-main bg-opacity-10 py-1 px-2 rounded-2 fit-content">
+        <i class="fa-solid fa-envelope text-violet small"></i>
+        </div>
+        </div>
+        
+        <div class="d-flex gap-3 align-items-center">
+        <button class="border-0 bg-transparent">
+        <i class="fa-regular fa-star text-secondary"></i>
+        </button>
+        <button class="border-0 bg-transparent">
+        <i class="fa-regular fa-heart text-secondary"></i>
+        </button>
+        <button class="border-0 bg-transparent">
+        <i class="fa-solid fa-pen text-secondary"></i>
+        </button>
+        <button class="border-0 bg-transparent">
+        <i class="fa-solid fa-trash text-secondary"></i>
+        </button>
+        </div>
+        </div>
+        </div>
+        </div> </div>--></div></div>
+    <div class="col-sm-4 mt-4  "> 
+        <div>
+      
+    <div class="favorite-list rounded-4 overflow-hidden border border-1 border-secondary border-opacity-10 shadow mb-3">
+        
+        <div class="bg-warning bg-opacity-10 d-flex align-items-center gap-2 p-3 border-bottom border-1 border-secondary border-opacity-10">
+            <div class="contact-bg bg-warning rounded-2 d-flex align-items-center justify-content-center" style="width: 30px; height: 30px;">
+                <i class="fa-solid fa-star text-white small"></i>
+            </div>
+            <div>
+                <h4 class="fs-6 fw-bold m-0">Favorites</h4>
+                <p class="text-secondary m-0" style="font-size: 12px;">Quick access to starred contacts</p>
+            </div>
+        </div>
+
+        <div class="p-3 pb-4 row">
+            <div class="p-2 col-6 col-xl-12" id="favorite">
+                </div>
+        </div>
+
+      
+</div>
+<div>
+      
+    <div class="Emergency-list rounded-4 overflow-hidden border border-1 border-secondary border-opacity-10 shadow mb-3">
+        
+        <div class="bg-danger bg-opacity-10 d-flex align-items-center gap-2 p-3 border-bottom border-1 border-secondary border-opacity-10">
+            <div class="contact-bg bg-danger rounded-2 d-flex align-items-center justify-content-center" style="width: 30px; height: 30px;">
+                <i class="fa-solid fa-heart-pulse text-white small"></i>
+            </div>
+            <div>
+                <h4 class="fs-6 fw-bold m-0">Emergency</h4>
+                <p class="text-secondary m-0" style="font-size: 12px;">Important contacts for urgent calls</p>
+            </div>
+        </div>
+
+        <div class="p-3 pb-4 row">
+            <div class="p-2 col-6 col-xl-12" id="Emergency">
+                </div>
+        </div>
+
+      
+</div>
+<div></div></div>
+    </div>
+  </div>
+  
+</div>
+</div>
+</section>
+ <!-- Modal -->
+<div class="modal fade " id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="exampleModalLabel">Add New Contact</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="bottonmodel" >  </button>
+      </div>
+      <div class="modal-body"><div class="d-flex justify-content-center">
+        <div class=" border-1 rounded-circle bg-danger w-25 h-100 py-4  text-center"> <i class="fa fa-user fs-2 "></i></div>
+        </div>
+        <form>
+          <label for="img" class="custom-upload  border-1 bg-light border mt-2 py-1 d-flex justify-content-center mb-4 mx-5">
+            <i class="fa fa-camera pt-1" aria-hidden="true" data-prefix="fas" focusable="false"></i>
+            <span>Change Photo</span>
+            <input type="file" id="img" accept="image/" hidden />
+          </label>
+            <div class="mb-3">
+  <label for="fullname" class="form-label">Full Name *</label>
+  <input type="text" class="form-control" id="fullname" placeholder="Enter Full Name *">
+</div>
+<div class="mb-3">
+  <label for="phone-number" class="form-label">Phone Number *</label>
+  <input type="text" class="form-control" id="phone-number"  placeholder="e.g. 01012345678">
+</div>
+  <div class="mb-3">
+    <label for="email" class="form-label">Email Address</label>
+    <input type="email" class="form-control" id="email" aria-describedby="emailHelp" placeholder="name@example.com">
+  </div>
+  <div class="">
+    <label for="inputAddress" class="form-label">Address</label>
+    <input type="text" class="form-control" id="inputAddress" placeholder="Enter address">
+  </div>
+  <label for="" class="form-label mt-3">Group</label>
+  <select class="form-select mb-3 " aria-label="Default select example" id="group">
+  <option selected>Open this select menu</option>
+  <option value="1">One</option>
+  <option value="2">Two</option>
+  <option value="3">Three</option>
+</select>
+<div class="mb-3">
+  <label for="note" class="form-label">Note</label>
+  <textarea class="form-control" id="note" rows="3"></textarea>
+</div>
+  <div class="mb-3 form-check float-start me-5">
+    <input type="checkbox" class="form-check-input" id="exampleCheck1">
+    <label class="form-check-label " for="exampleCheck1"> <i class="fa fa-star"></i> favorite</label>
+  </div>
+  <div class="mb-3 form-check ">
+    <input type="checkbox" class="form-check-input" id="exampleCheck2">
+    <label class="form-check-label  " for="exampleCheck2">emergency</label>
+  </div>
+
+</form>
+      </div>
+      <div class="modal-footer">
+        <button  type="button" class="btn btn-secondary d-block" id="addbtn1" data-bs-dismiss="modal">Close</button>
+        <button onclick="add()" type="button" class="btn d-block btn-dark bg-main2 text-white" id="addbtn2" data-bs-dismiss="modal">Save contant</button>
+        <button onclick="updatacontant()"  type="button" class="btn btn-dark d-none" id="updatabtn" data-bs-dismiss="modal">updata contant</button>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>
+
+
+
+
+
+
